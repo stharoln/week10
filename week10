@@ -1,0 +1,312 @@
+% =========================================
+% MATLAB 프로그래밍 10주차 과제
+% =========================================
+%% 문제 1
+clear; clc;
+t = 0:0.01:30;
+f = exp(-0.12*t).*sin(5*t) + 0.3*cos(2*t);
+% (a)
+figure;
+plot(t, f);
+title('f(t)');
+xlabel('t'); ylabel('f(t)');
+% (b)
+u = exp(-0.12*t) + 0.3;
+l = -exp(-0.12*t) - 0.3;
+hold on;
+plot(t, u, 'r--');
+plot(t, l, 'g--');
+legend('f(t)', 'u(t)', 'l(t)');
+k = find(f(2:end-1) > f(1:end-2) & f(2:end-1) > f(3:end)) + 1;
+% (c)
+% (d)
+plot(t(k), f(k), 'ko', 'MarkerFaceColor', 'k');
+% (e)
+result = [t(k)', f(k)'];
+T = table(t(k)', f(k)', 'VariableNames', {'t', 'f_t'});
+disp(T);
+%% 문제 2
+clear; clc;
+x = -5:0.05:5;
+y = -5:0.05:5;
+[X, Y] = meshgrid(x, y);
+% (a)
+Z = sin(X.*Y) ./ (1 + X.^2 + Y.^2);
+% (b)
+figure;
+mesh(X, Y, Z);
+title('mesh plot of Z');
+1
+xlabel('x'); ylabel('y'); zlabel('z');
+% (c)
+figure;
+contour(X, Y, Z, 25);
+title('contour plot of Z');
+xlabel('x'); ylabel('y');
+% (d)
+absZ = abs(Z);
+maxVal = max(absZ(:));
+fprintf('|Z| 최댓값: %f\n', maxVal);
+% (e)
+idx = find(absZ == maxVal);
+[row, col] = ind2sub(size(absZ), idx);
+fprintf('최대값 위치: x = %f, y = %f\n', x(col), y(row));
+%% 문제 3
+clear; clc;
+A = [7 2 1; 2 6 -2; 1 -2 5];
+% (a)
+[V, D] = eig(A);
+disp('고유벡터 행렬 V:'); disp(V);
+disp('고유값 행렬 D:'); disp(D);
+% (b)
+eigenvalues = diag(D);
+disp('고유값 벡터:'); disp(eigenvalues);
+% (c)
+[lambda_max, idx] = max(eigenvalues);
+fprintf('가장 큰 고유값: %f, index: %d\n', lambda_max, idx);
+% (d)
+v = V(:, idx);
+disp('가장 큰 고유값에 대응하는 고유벡터:'); disp(v);
+% (e)
+v_unit = v / norm(v);
+disp('단위벡터:'); disp(v_unit);
+% (f)
+residual = A*v - lambda_max*v;
+disp('Av - lambda_max*v:'); disp(residual);
+2
+%% 문제 4
+clear; clc;
+X = [2 5 1; 4 8 3; 6 11 7; 9 15 10; 13 20 14];
+% (a)
+col_mean = mean(X);
+disp('각 열의 평균:'); disp(col_mean);
+% (b)
+Xc = X - mean(X);
+disp('중심화 행렬 Xc:'); disp(Xc);
+% (c)
+S = Xc' * Xc;
+disp('S = Xc''*Xc:'); disp(S);
+% (d)
+[V, D] = eig(S);
+eigenvalues = diag(D);
+disp('S의 고유값:'); disp(eigenvalues);
+% (e)
+[max_eig, idx] = max(eigenvalues);
+fprintf('가장 큰 고유값: %f\n', max_eig);
+% (f)
+disp('가장 큰 고유값에 대응하는 고유벡터:'); disp(V(:, idx));
+%% 문제 5
+clear; clc;
+A = [5 2 -1; -2 6 3; 1 -1 7];
+b = [8; 5; 12];
+% (a)
+disp('A ='); disp(A);
+disp('b ='); disp(b);
+% (b)
+x1 = inv(A) * b;
+disp('x1 = inv(A)*b:'); disp(x1);
+% (c)
+x2 = A \ b;
+disp('x2 = A\b:'); disp(x2);
+3
+% (d)
+diff = x1 - x2;
+disp('x1 - x2:'); disp(diff);
+% (e)
+d = det(A);
+fprintf('det(A) = %f\n', d);
+if abs(d) > 1e-10
+disp('det(A) ≠ 0이므로 해가 유일하게 존재합니다.');
+else
+disp('det(A) = 0이므로 해가 유일하지 않습니다.');
+end
+%% 문제 6
+clear; clc;
+x = -6:0.05:6;
+y = -6:0.05:6;
+[X, Y] = meshgrid(x, y);
+% (a)
+Z = exp(-0.08*(X.^2 + Y.^2)) .* cos(3*X) .* sin(2*Y);
+% (b)
+figure;
+surf(X, Y, Z);
+title('surf plot of Z');
+xlabel('x'); ylabel('y'); zlabel('z');
+shading interp;
+% (c)
+figure;
+contour(X, Y, Z, 30);
+title('contour plot of Z');
+xlabel('x'); ylabel('y');
+% (d)
+maxZ = max(Z(:));
+minZ = min(Z(:));
+fprintf('Z 최대값: %f\n', maxZ);
+fprintf('Z 최소값: %f\n', minZ);
+% (e)
+idx_max = find(Z == maxZ);
+[row_max, col_max] = ind2sub(size(Z), idx_max);
+fprintf('최대값 위치: x = %f, y = %f\n', x(col_max), y(row_max));
+idx_min = find(Z == minZ);
+4
+[row_min, col_min] = ind2sub(size(Z), idx_min);
+fprintf('최소값 위치: x = %f, y = %f\n', x(col_min), y(row_min));
+%% 문제 7
+clear; clc;
+n = [50, 100, 200, 400, 800, 1600];
+T = [14, 19, 30, 51, 92, 170];
+% (d) 1x3 subplot
+figure;
+% (a)
+subplot(1, 3, 1);
+plot(n, T, 'o-');
+title('일반 그래프');
+xlabel('n'); ylabel('T');
+% (b)
+subplot(1, 3, 2);
+semilogx(n, T, 'o-');
+title('x축 로그 그래프');
+xlabel('n (log)'); ylabel('T');
+% (c)
+subplot(1, 3, 3);
+semilogy(n, T, 'o-');
+title('y축 로그 그래프');
+xlabel('n'); ylabel('T (log)');
+% (e)
+disp('세 그래프 중 semilogx (x축 로그 그래프)에서 점들이 가장 직선에 가깝게 나타납니다.');
+%% 문제 8
+clear; clc;
+t = 0:0.01:24;
+P = 50 + 18*sin(pi*t/12) + 6*cos(pi*t/4);
+% (a)
+figure;
+plot(t, P);
+title('하루 전력 사용량 P(t)');
+xlabel('t (hour)'); ylabel('P(t)');
+% (b)
+[maxP, idx_max] = max(P);
+5
+fprintf('최대 전력 사용량: %f\n', maxP);
+% (c)
+fprintf('최대 전력 발생 시간: %f hour\n', t(idx_max));
+% (d)
+[minP, idx_min] = min(P);
+fprintf('최소 전력 사용량: %f, 발생 시간: %f hour\n', minP, t(idx_min));
+% (e)
+hold on;
+plot(t(idx_max), maxP, 'r^', 'MarkerFaceColor', 'r', 'MarkerSize', 10);
+plot(t(idx_min), minP, 'bv', 'MarkerFaceColor', 'b', 'MarkerSize', 10);
+legend('P(t)',
+'최대값'
+,
+'최소값');
+%% 문제 9
+clear; clc;
+X = [1 3 0; 2 5 1; 4 8 3; 7 12 5; 11 17 9];
+% (a)
+x1 = X(:, 1);
+x2 = X(:, 2);
+x3 = X(:, 3);
+% (b)
+theta12 = acosd(dot(x1, x2) / (norm(x1) * norm(x2)));
+fprintf('x1, x2 사이의 각도: %f도\n', theta12);
+% (c)
+theta13 = acosd(dot(x1, x3) / (norm(x1) * norm(x3)));
+theta23 = acosd(dot(x2, x3) / (norm(x2) * norm(x3)));
+fprintf('x1, x3 사이의 각도: %f도\n', theta13);
+fprintf('x2, x3 사이의 각도: %f도\n', theta23);
+% (d)
+theta = [theta12, theta13, theta23];
+disp('theta ='); disp(theta);
+% (e)
+[min_theta, idx] = min(theta);
+fprintf('가장 작은 각도: %f도\n', min_theta);
+sensor_pairs = [1 2; 1 3; 2 3];
+fprintf('가장 방향이 비슷한 두 센서: 센서 %d와 센서 %d\n', sensor_pairs(idx, 1),
+sensor_pairs(idx, 2));
+%% 문제 10
+6
+clear; clc;
+A = [9 -2 -1; -2 8 -3; -1 -3 10];
+b = [15; 7; 11];
+% (a)
+disp('A ='); disp(A);
+disp('b ='); disp(b);
+% (b)
+I = A \ b;
+disp('전류 벡터 I:'); disp(I);
+% (c)
+d = det(A);
+fprintf('det(A) = %f\n', d);
+if abs(d) > 1e-10
+disp('A는 가역행렬입니다.');
+else
+disp('A는 가역행렬이 아닙니다.');
+end
+% (d)
+absI = abs(I);
+disp('abs(I):'); disp(absI);
+% (e)
+[max_absI, idx] = max(absI);
+fprintf('절댓값이 가장 큰 전류: %f A, 전류 번호: i%d\n', max_absI, idx);
+%% 문제 11
+clear; clc;
+t = 0:0.01:40;
+y = exp(-0.04*t) .* (sin(4*t) + 0.6*sin(9*t));
+% (a)
+figure;
+plot(t, y);
+title('y(t)');
+xlabel('t (sec)'); ylabel('y(t)');
+% (b)
+u = 1.6 * exp(-0.04*t);
+l = -1.6 * exp(-0.04*t);
+% (c)
+figure;
+7
+plot(t, y);
+hold on;
+plot(t, u, 'r--');
+plot(t, l, 'g--');
+title('y(t), u(t), l(t)');
+xlabel('t (sec)'); ylabel('값');
+legend('y(t)', 'u(t)', 'l(t)');
+% (d)
+figure;
+semilogy(t, abs(y));
+title('|y(t)| 로그 스케일');
+xlabel('t (sec)'); ylabel('|y(t)|');
+% (e)
+u_t0 = 1.6 * exp(-0.04*0);
+u_t40 = 1.6 * exp(-0.04*40);
+fprintf('t=0일 때 u(t): %f\n', u_t0);
+fprintf('t=40일 때 u(t): %f\n', u_t40);
+%% 문제 12
+clear; clc;
+epoch = [1, 2, 5, 10, 20, 50, 100, 200];
+loss = [3.1, 2.4, 1.7, 1.2, 0.83, 0.36, 0.14, 0.06];
+% (a)
+figure;
+subplot(1, 2, 1);
+plot(epoch, loss, 'o-');
+title('일반 그래프');
+xlabel('epoch'); ylabel('loss');
+% (b)
+subplot(1, 2, 2);
+semilogy(epoch, loss, 'o-');
+title('로그 스케일 그래프');
+xlabel('epoch'); ylabel('loss (log)');
+% (c)
+r = loss(2:end) ./ loss(1:end-1);
+disp('비율 벡터 r:'); disp(r);
+% (d)
+mean_r = mean(r);
+fprintf('평균 비율: %f\n', mean_r);
+% (e)
+8
+if mean_r < 1
+disp('평균 비율이 1보다 작으므로 loss가 전반적으로 감소하고 있습니다.');
+else
+disp('평균 비율이 1 이상이므로 loss가 감소하지 않습니다.');
+end
+9
